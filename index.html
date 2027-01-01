@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APE Vic Litoral · Concursos</title>
+<meta name="theme-color" content="#c4473a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="APE">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+  // Dirección de la aplicación de la asociación en Claude.
+  var APP = 'https://claude.ai/artifact/65amEVNxkWR3QYFiamtPbJ';
+  // Si se abre desde el icono instalado, va directa a la aplicación.
+  var instalada = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  if (instalada || /[?&]abrir=1/.test(location.search)) location.replace(APP);
+</script>
+<style>
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(#c4473a,#7e2220);color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center}
+  main{max-width:420px;padding:32px 24px;text-align:center}
+  img{width:128px;height:128px;border-radius:28px;box-shadow:0 6px 20px #0004}
+  h1{font-size:24px;margin:18px 0 6px}
+  p{color:#ffe0d4;line-height:1.5;margin:8px 0}
+  button,a.b{display:block;width:100%;box-sizing:border-box;margin:14px 0 0;padding:16px;border:0;border-radius:14px;font-size:18px;font-weight:700;text-decoration:none;cursor:pointer}
+  button{background:#fff;color:#7e2220}
+  a.b{background:#0003;color:#fff}
+  .hide{display:none}
+  .pasos{background:#0002;border-radius:14px;padding:12px 16px;text-align:left;margin-top:14px}
+  small{display:block;margin-top:22px;color:#ffd0c2;opacity:.8}
+</style>
+</head>
+<body>
+<main>
+  <img src="icon-512.png" alt="Icono de la Associació de Pesca Esportiva Vic Litoral">
+  <h1>APE Vic Litoral · Concursos</h1>
+  <p>Concursos de eging, clasificación de la temporada y resultados de la asociación.</p>
+  <button id="instalar" class="hide">Instalar la aplicación</button>
+  <div id="iphone" class="pasos hide">
+    <p><b>En iPhone:</b> toca el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba) y elige <b>«Añadir a pantalla de inicio»</b>.</p>
+  </div>
+  <div id="android" class="pasos hide">
+    <p>Si no te sale el botón de instalar: toca los <b>tres puntos ⋮</b> de Chrome y elige <b>«Instalar aplicación»</b> o <b>«Añadir a pantalla de inicio»</b>.</p>
+  </div>
+  <p id="hecho" class="hide"><b>¡Instalada!</b> Ya tienes el icono de la asociación en la pantalla de inicio.</p>
+  <a class="b" id="abrir" href="https://claude.ai/artifact/65amEVNxkWR3QYFiamtPbJ">Abrir sin instalar</a>
+  <small>Para entrar hace falta una cuenta de Claude con acceso a la aplicación.<br>© 2027 Jorge Rubio Mancheño</small>
+</main>
+<script>
+  var esIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  document.getElementById(esIOS ? 'iphone' : 'android').classList.remove('hide');
+  var aviso = null, btn = document.getElementById('instalar');
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); aviso = e;
+    btn.classList.remove('hide'); document.getElementById('android').classList.add('hide');
+  });
+  btn.addEventListener('click', function () {
+    if (!aviso) return;
+    aviso.prompt();
+    aviso.userChoice.then(function () { aviso = null; btn.classList.add('hide'); });
+  });
+  window.addEventListener('appinstalled', function () {
+    btn.classList.add('hide'); document.getElementById('android').classList.add('hide');
+    document.getElementById('hecho').classList.remove('hide');
+  });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+</script>
+</body>
+</html>
